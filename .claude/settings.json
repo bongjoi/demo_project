@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/tdd-guard.sh\"",
+            "statusMessage": "TDD Guard: 테스트 존재 여부 확인 중..."
+          }
+        ]
+      }
+    ]
+  }
+}
